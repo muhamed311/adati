@@ -1527,3 +1527,398 @@ html[data-theme="dark"] .sug-row.is-on .sug-tick svg{stroke:#1B1508}
   .cal-cell{border-radius:10px;font-size:12.5px}
   .cal-dow{font-size:9.5px}
 }
+
+/* ============================================================
+   EDITORIAL THEME — the direction he picked.
+   Paper and ink, a naskh face for content, letterspaced sans for
+   labels, hairline rules instead of cards. One token set drives
+   both themes, so the toggle keeps working. Nothing here blurs,
+   filters or animates continuously: surfaces are flat fills and
+   1px rules, so the scroll stays at 60fps.
+   ============================================================ */
+
+html[data-theme]{
+  --paper:#FBF7EE;
+  --paper-2:#F7F2E6;
+  --ink:#1B1917;
+  --ink-soft:#4A443B;
+  --muted:#8C8371;
+  --muted-2:#A79C88;
+  --rule:#E1D8C4;
+  --rule-2:#EDE6D6;
+  --brass:#8A6A3B;
+  --fill:#1B1917;          /* filled marks: ticks, cells, buttons */
+  --on-fill:#FBF7EE;
+  --serif:'Geeza Pro','Noto Naskh Arabic','Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Arabic','SF Pro Text','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  --pad:22px;
+  --r-xl:0px; --r-lg:0px; --r-md:0px; --r-sm:0px;
+}
+html[data-theme="dark"]{
+  --paper:#12100D;
+  --paper-2:#171410;
+  --ink:#F3EDE0;
+  --ink-soft:#D8CFBE;
+  --muted:#A1977F;
+  --muted-2:#7E7666;
+  --rule:#2E2820;
+  --rule-2:#241F19;
+  --brass:#C9A96A;
+  --fill:#F3EDE0;
+  --on-fill:#12100D;
+}
+
+html[data-theme] body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme] .bg,
+html[data-theme] .bg::before,
+html[data-theme] .bg::after,
+html[data-theme] .bg i{display:none!important;background:none!important}
+html[data-theme] .app{background:transparent}
+
+/* ---------- app bar ---------- */
+html[data-theme] .appbar{
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  box-shadow:none;
+  padding:calc(env(safe-area-inset-top) + 12px) var(--pad) 11px;
+  align-items:center;
+}
+html[data-theme] .brand{gap:8px}
+html[data-theme] .brand-dot{width:5px;height:5px;border-radius:0;background:var(--brass);box-shadow:none}
+html[data-theme] .brand-name{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.5px;color:var(--ink)}
+html[data-theme] .brand-date{font-size:11px;color:var(--muted);letter-spacing:1.6px;font-family:var(--sans)}
+html[data-theme] .theme-btn,.html[data-theme] .icon-btn{
+  background:transparent;border:1px solid var(--rule);border-radius:0;
+  box-shadow:none;color:var(--brass);width:30px;height:30px;display:grid;place-items:center;
+}
+html[data-theme] .theme-btn svg,.html[data-theme] .icon-btn svg{width:15px;height:15px;stroke:currentColor}
+html[data-theme] .theme-btn:active,.html[data-theme] .icon-btn:active{background:var(--paper-2)}
+
+/* ---------- screen frame ---------- */
+html[data-theme] .screen{padding:20px var(--pad) calc(var(--tabbar-h) + 26px)}
+
+/* ---------- hero ---------- */
+html[data-theme] .hero{
+  background:transparent;border:0;border-bottom:1px solid var(--rule);
+  border-radius:0;box-shadow:none;
+  padding:2px 0 16px;
+  align-items:flex-start;
+  gap:0;
+  overflow:visible;
+}
+html[data-theme] .hero::before,html[data-theme] .hero::after,
+html[data-theme] .hero-stack::before{display:none!important;content:none}
+html[data-theme] .ring-wrap{display:none}
+html[data-theme] .hero-stack{align-items:flex-start;text-align:right;gap:0;width:100%}
+html[data-theme] .eyebrow{
+  font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:3px;
+  color:var(--brass);opacity:1;margin:0 0 8px;
+}
+html[data-theme] .hero-date{
+  font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.4;
+  letter-spacing:0;color:var(--ink);margin:0;
+}
+html[data-theme] .hero-stat{
+  display:flex;align-items:baseline;justify-content:flex-start;
+  gap:8px;margin-top:10px;color:var(--ink);
+}
+html[data-theme] .hero-stat b{
+  font-family:var(--serif);font-size:54px;font-weight:400;line-height:.95;
+  letter-spacing:-1px;color:var(--ink);
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:var(--ink)!important;
+}
+html[data-theme] .hero-of{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.6px}
+html[data-theme] .hero-note{
+  font-family:var(--sans);font-size:11px;letter-spacing:1.2px;color:var(--muted);
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);width:100%;
+}
+html[data-theme] .hero.is-complete .hero-note{color:var(--brass)}
+
+/* ---------- prayer times: five ruled columns ---------- */
+html[data-theme] .prayer-card{
+  background:transparent;border:0;border-bottom:1px solid var(--rule);
+  border-radius:0;box-shadow:none;padding:12px 0 14px;margin-top:0;
+}
+html[data-theme] .prayer-head{margin-bottom:6px}
+html[data-theme] .prayer-head span{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:2.6px;color:var(--brass)}
+html[data-theme] .prayer-head b{font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:2px;color:var(--muted)}
+html[data-theme] .prayer-row{gap:0}
+html[data-theme] .prayer-item{
+  flex:1;background:transparent;border:0;border-radius:0;padding:4px 0;
+  border-inline-end:1px solid var(--rule);box-shadow:none;
+}
+html[data-theme] .prayer-item:last-child{border-inline-end:0}
+html[data-theme] .prayer-item .p-name{font-family:var(--sans);font-size:10px;letter-spacing:1px;color:var(--muted)}
+html[data-theme] .prayer-item .p-time{font-family:var(--serif);font-size:14.5px;font-weight:400;color:var(--ink)}
+html[data-theme] .prayer-item.is-next{background:transparent;box-shadow:none}
+html[data-theme] .prayer-item.is-next .p-name{color:var(--brass)}
+html[data-theme] .prayer-item.is-next .p-time{color:var(--brass)}
+
+/* ---------- group label + habit list ---------- */
+html[data-theme] .group{margin-top:22px}
+html[data-theme] .group-head{margin:0 0 2px;gap:12px}
+html[data-theme] .group-head span{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:2.8px;color:var(--brass)}
+html[data-theme] .group-head i{display:block;flex:1;height:1px;background:var(--rule)}
+html[data-theme] .habit{
+  background:transparent;border:0;border-bottom:1px solid var(--rule-2);
+  border-radius:0;box-shadow:none;
+  padding:13px 0;margin:0;min-height:64px;gap:14px;
+  transition:opacity .18s ease;
+}
+html[data-theme] .habit::before,html[data-theme] .habit::after,
+html[data-theme] .habit.is-swept::after{display:none!important;content:none}
+html[data-theme] .habit:active{background:var(--paper-2)}
+html[data-theme] .habit-name{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--ink);letter-spacing:0}
+html[data-theme] .habit-meta{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.4px}
+html[data-theme] .habit-meta .dot{color:var(--muted-2)}
+html[data-theme] .h-ico{color:var(--brass);opacity:.55;width:21px;height:21px}
+html[data-theme] .h-ico svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.4}
+html[data-theme] .tick{
+  width:30px;height:30px;flex:0 0 30px;
+  background:transparent;border:1px solid var(--muted-2);border-radius:0;box-shadow:none;
+}
+html[data-theme] .tick svg{width:16px;height:16px;stroke:var(--on-fill);stroke-width:2;opacity:0}
+html[data-theme] .tick:active{transform:none;background:var(--paper-2)}
+html[data-theme] .habit[data-done="1"]{background:transparent;border-color:var(--rule-2)}
+html[data-theme] .habit[data-done="1"] .tick{background:var(--fill);border-color:var(--fill);box-shadow:none}
+html[data-theme] .habit[data-done="1"] .tick svg{opacity:1;stroke:var(--on-fill)}
+html[data-theme] .habit[data-done="1"] .habit-name{color:var(--ink)}
+html[data-theme] .habit[data-done="1"] .habit-meta,
+html[data-theme] .habit[data-done="1"] .habit-meta .p-meta{color:var(--muted)}
+html[data-theme] .habit[data-done="1"] .h-ico{color:var(--brass);opacity:.55}
+html[data-theme] .habit[data-done="1"] .sleep-hours{color:var(--ink)}
+html[data-theme] .habit[data-done="1"] .field{border-color:var(--rule)}
+html[data-theme] .habit[data-done="1"] .field label{color:var(--muted)}
+html[data-theme] .sleep-fields{gap:10px}
+html[data-theme] .field{
+  background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none;
+  padding:4px 0;
+}
+html[data-theme] .field label{font-family:var(--sans);font-size:10px;letter-spacing:1.4px;color:var(--muted)}
+html[data-theme] .field .tval{font-family:var(--serif);font-size:15px;color:var(--ink)}
+html[data-theme] .field:focus-within{border-bottom-color:var(--brass)}
+html[data-theme] .sleep-hours{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.6px}
+
+/* ---------- tab bar: three words, no icons, no pill ---------- */
+html[data-theme] .tabbar{
+  left:0;transform:none;width:100%;max-width:none;bottom:0;
+  border-radius:0;background:var(--paper);
+  border:0;border-top:1px solid var(--rule);
+  box-shadow:none;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+}
+html[data-theme] .tab-pill{display:none!important}
+html[data-theme] .tab{
+  font-family:var(--sans);color:var(--muted);
+  min-height:34px;font-size:11px;letter-spacing:2px;font-weight:400;
+  gap:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+html[data-theme] .tab svg{display:none}
+html[data-theme] .tab.is-active{color:var(--ink);background:transparent;box-shadow:none;border:0}
+html[data-theme] .tab.is-active span::after{
+  content:"";display:block;width:4px;height:4px;margin:5px auto 0;background:var(--brass);
+}
+html[data-theme] .tab.has-nudge::after{background:var(--brass)}
+
+/* ---------- generic cards become ruled sections ---------- */
+html[data-theme] .card{
+  background:transparent;border:0;border-top:1px solid var(--rule);
+  border-radius:0;box-shadow:none;padding:16px 0 4px;margin:0;
+}
+html[data-theme] .card + .card{margin-top:6px}
+html[data-theme] .card-title{
+  font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:2.6px;
+  color:var(--brass);margin-bottom:12px;
+}
+html[data-theme] .card-note{font-family:var(--sans);font-size:12px;line-height:1.8;color:var(--muted)}
+html[data-theme] .card-note.tiny{font-size:11px}
+html[data-theme] .card--matrix{border-top:1px solid var(--rule)}
+
+/* ---------- month ---------- */
+html[data-theme] .month-head{padding:2px 0 14px;border-bottom:1px solid var(--rule)}
+html[data-theme] .month-head::after{display:none}
+html[data-theme] .month-title h2{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:0;color:var(--ink)}
+html[data-theme] .month-title p{font-family:var(--sans);font-size:10px;letter-spacing:1.8px;color:var(--muted);margin-top:5px}
+html[data-theme] .nav-btn{
+  background:transparent;border:1px solid var(--rule);border-radius:0;
+  box-shadow:none;color:var(--ink);width:32px;height:32px;
+}
+html[data-theme] .nav-btn svg{stroke:currentColor}
+html[data-theme] .nav-btn[disabled]{opacity:.35}
+html[data-theme] .nav-btn:active{background:var(--paper-2)}
+html[data-theme] .cal{gap:5px}
+html[data-theme] .cal-dow{font-family:var(--sans);font-size:9.5px;letter-spacing:.6px;color:var(--muted);font-weight:400;padding-bottom:4px}
+html[data-theme] .cal-cell{
+  border-radius:2px;background:transparent;border:1px solid var(--rule-2);
+  box-shadow:none;font-family:var(--serif);font-size:13.5px;color:var(--ink-soft);
+}
+html[data-theme] .cal-cell.is-blank{background:transparent;border:0;box-shadow:none}
+html[data-theme] .cal-cell.is-past{background:transparent;border-color:var(--rule);box-shadow:none;color:var(--ink)}
+html[data-theme] .cal-cell.is-future{background:transparent;border-color:var(--rule-2);color:var(--muted-2);box-shadow:none}
+html[data-theme] .cal-cell.is-today{
+  border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);
+  color:var(--ink);font-weight:700;
+}
+html[data-theme] .cal-cell.is-full{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+html[data-theme] .cal-cell.is-full .cal-bar{background:transparent}
+html[data-theme] .cal-cell.is-full .cal-bar i{background:var(--on-fill)}
+html[data-theme] .cal-bar{background:var(--rule-2);height:2px;border-radius:0}
+html[data-theme] .cal-bar i{background:var(--brass);border-radius:0}
+html[data-theme] .cal-legend{font-family:var(--sans);font-size:10px;letter-spacing:1.2px;color:var(--muted);margin-top:14px}
+html[data-theme] .cal-legend .sw{width:8px;height:8px;border-radius:0;background:var(--fill)}
+html[data-theme] .cal-legend .sw.g{background:var(--brass)}
+html[data-theme] .matrix{gap:0}
+html[data-theme] .mrow{border-bottom:1px solid var(--rule-2);padding:11px 0}
+html[data-theme] .mrow:first-child{border-top:1px solid var(--rule-2)}
+html[data-theme] .mname{font-family:var(--serif);font-size:14px;color:var(--ink)}
+html[data-theme] .mcells{gap:3px}
+html[data-theme] .mcell{border-radius:1px;background:var(--rule-2);border:0}
+html[data-theme] .mcell.is-future{background:var(--rule-2);opacity:.5}
+html[data-theme] .mcell.is-done{background:var(--fill)}
+html[data-theme] .mcell.is-today{box-shadow:inset 0 0 0 1px var(--brass)}
+
+/* ---------- summary ---------- */
+html[data-theme] .stat-big{
+  font-family:var(--serif);font-size:62px;font-weight:400;letter-spacing:-1.5px;
+  color:var(--ink);line-height:1;display:block;
+}
+html[data-theme] .stat-big small{font-family:var(--sans);font-size:22px;letter-spacing:0;color:var(--brass);vertical-align:top}
+html[data-theme] .bar{background:var(--rule);height:2px;border-radius:0}
+html[data-theme] .bar i{background:var(--ink);border-radius:0}
+html[data-theme] .stat-sub{font-family:var(--sans);font-size:11px;letter-spacing:.8px;color:var(--muted)}
+html[data-theme] .pair{gap:0;border-top:0}
+html[data-theme] .pair .card,.html[data-theme] .card.mini{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;
+  padding:14px 0 6px;
+}
+html[data-theme] .pair .card + .card{border-inline-start:1px solid var(--rule);padding-inline-start:16px}
+html[data-theme] .mini-label{font-family:var(--sans);font-size:9.5px;letter-spacing:2px;color:var(--brass)}
+html[data-theme] .mini-name{font-family:var(--serif);font-size:19px;color:var(--ink)}
+html[data-theme] .mini-sub{font-family:var(--sans);font-size:10.5px;letter-spacing:.6px;color:var(--muted)}
+html[data-theme] .streaks li{border-bottom:1px solid var(--rule-2);padding:11px 0}
+html[data-theme] .streaks li:last-child{border-bottom:0}
+html[data-theme] .streaks .s-name{font-family:var(--serif);font-size:17px;color:var(--ink)}
+html[data-theme] .streaks .s-pct{font-family:var(--sans);font-size:11px;letter-spacing:.6px;color:var(--muted)}
+html[data-theme] .streaks .s-streak{
+  font-family:var(--sans);font-size:10.5px;letter-spacing:1px;color:var(--brass);
+  background:transparent;border:1px solid var(--rule);border-radius:0;padding:3px 8px;
+}
+html[data-theme] .streaks .s-streak.is-zero{color:var(--muted-2);border-color:var(--rule-2)}
+html[data-theme] .edit-row{border-bottom:1px solid var(--rule-2);padding:9px 0;background:transparent}
+html[data-theme] .edit-row:last-of-type{border-bottom:0}
+html[data-theme] .edit-input,.html[data-theme] .num-input{
+  background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;
+  box-shadow:none;font-family:var(--sans);font-size:14px;color:var(--ink);padding:6px 0;
+}
+html[data-theme] .edit-input:focus,.html[data-theme] .num-input:focus{border-bottom-color:var(--brass);box-shadow:none}
+html[data-theme] .add-row{gap:10px;padding-top:12px;border-top:1px solid var(--rule)}
+html[data-theme] .set-row{border-bottom:1px solid var(--rule-2);padding:10px 0}
+html[data-theme] .set-row > label,.html[data-theme] .field--num label{
+  font-family:var(--sans);font-size:10px;letter-spacing:1.6px;color:var(--muted);
+}
+html[data-theme] .set-2{gap:18px}
+html[data-theme] .btn{
+  background:transparent;border:1px solid var(--ink);border-radius:0;
+  box-shadow:none;color:var(--ink);
+  font-family:var(--sans);font-size:12.5px;letter-spacing:1.2px;font-weight:500;
+}
+html[data-theme] .btn svg{width:15px;height:15px;stroke:currentColor}
+html[data-theme] .btn:active{background:var(--paper-2)}
+html[data-theme] .btn-gold,.html[data-theme] .btn-primary{
+  background:var(--fill);border-color:var(--fill);color:var(--on-fill);box-shadow:none;
+}
+html[data-theme] .btn-gold:active,.html[data-theme] .btn-primary:active{opacity:.88;background:var(--fill)}
+html[data-theme] .btn-row .btn{flex:1}
+html[data-theme] .nudge{
+  background:transparent;border:0;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass);
+  border-radius:0;box-shadow:none;padding:14px 0;
+}
+html[data-theme] .nudge-txt b{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--ink);letter-spacing:0}
+html[data-theme] .nudge-txt span{font-family:var(--sans);font-size:11px;letter-spacing:.5px;color:var(--muted)}
+html[data-theme] .foot{font-family:var(--sans);font-size:10px;letter-spacing:2px;color:var(--muted-2)}
+html[data-theme] .last-export{font-family:var(--sans);font-size:10.5px;letter-spacing:.8px;color:var(--brass)}
+
+/* ---------- first-run setup ---------- */
+html[data-theme] .setup{background:var(--paper)}
+html[data-theme] .setup-inner{padding:0 var(--pad) 32px}
+html[data-theme] .setup-topbar .theme-btn{background:transparent;border:1px solid var(--rule);color:var(--brass)}
+html[data-theme] .setup-top{padding:8px 0 18px;border-bottom:1px solid var(--rule)}
+html[data-theme] .setup-top::before{display:none!important;content:none}
+html[data-theme] .setup-h{font-family:var(--serif);font-size:34px;font-weight:400;letter-spacing:0;color:var(--ink)}
+html[data-theme] .setup-card{
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin-top:0;
+}
+html[data-theme] .sug-row{
+  background:transparent;border-bottom:1px solid var(--rule-2);
+  padding:14px 0;min-height:56px;gap:14px;
+}
+html[data-theme] .sug-row:last-child{border-bottom:0}
+html[data-theme] .sug-name{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ink)}
+html[data-theme] .sug-ico{color:var(--brass);opacity:.55}
+html[data-theme] .sug-tick{
+  width:26px;height:26px;flex:0 0 26px;border-radius:0;
+  background:transparent;border:1px solid var(--muted-2);box-shadow:none;
+}
+html[data-theme] .sug-tick svg{width:15px;height:15px;stroke:var(--on-fill);stroke-width:2;opacity:0}
+html[data-theme] .sug-row.is-on .sug-tick{background:var(--fill);border-color:var(--fill);box-shadow:none}
+html[data-theme] .sug-row.is-on .sug-tick svg{opacity:1;stroke:var(--on-fill)}
+html[data-theme] .setup-go{margin-top:22px}
+
+/* ---------- toast ---------- */
+html[data-theme] .toast{
+  background:var(--ink);color:var(--paper);border-radius:0;box-shadow:none;
+  font-family:var(--sans);font-size:12px;letter-spacing:.4px;
+  border:1px solid var(--ink);
+}
+html[data-theme] .toast-action{color:var(--brass);font-family:var(--sans);letter-spacing:1px}
+
+/* ---------- editorial: corrections from the first render ---------- */
+/* the section title carries the rule, so the card does not need its own */
+html[data-theme] .card,
+html[data-theme] .card.mini,
+html[data-theme] .pair .card,
+html[data-theme] .prayer-card,
+html[data-theme] .setup-card,
+html[data-theme] .card--matrix{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+html[data-theme] .card{border-top:0!important;padding-top:0}
+html[data-theme] .card-title{
+  border-bottom:1px solid var(--rule);
+  padding-bottom:8px;margin-bottom:14px;
+}
+html[data-theme] .card + .card{margin-top:10px}
+/* the paired counter needs to read as one figure beside the numeral */
+html[data-theme] .hero-of{font-size:15px;letter-spacing:.4px}
+html[data-theme] .hero-stat{gap:9px}
+html[data-theme] .habit[data-done="1"]{box-shadow:none!important}
+html[data-theme] .cal-cell.is-full{box-shadow:none}
+html[data-theme] .cal-cell.is-today{box-shadow:inset 0 0 0 1px var(--ink)}
+html[data-theme] .cal-cell.is-full.is-today{box-shadow:inset 0 0 0 2px var(--brass)}
+/* one divider, not two: the card title rule is the separator here */
+html[data-theme] .month-head{border-bottom:0}
+html[data-theme] .month-head{padding-bottom:6px}
+/* the old sheet paints card sheens and glows with pseudo elements; the
+   editorial surfaces are flat paper, so none of them belong here */
+html[data-theme] .card::before,html[data-theme] .card::after,
+html[data-theme] .card--matrix::before,html[data-theme] .card--matrix::after,
+html[data-theme] .prayer-card::before,html[data-theme] .prayer-card::after,
+html[data-theme] .card.mini::before,html[data-theme] .card.mini::after,
+html[data-theme] .nudge::before,html[data-theme] .nudge::after,
+html[data-theme] .setup-card::before,html[data-theme] .setup-card::after,
+html[data-theme] .matrix::before,html[data-theme] .matrix::after,
+html[data-theme] .mrow::before,html[data-theme] .mrow::after,
+html[data-theme] .streaks::before,html[data-theme] .streaks::after,
+html[data-theme] .cal::before,html[data-theme] .cal::after,
+html[data-theme] .group::before,html[data-theme] .group::after,
+html[data-theme] .prayer-row::before,html[data-theme] .prayer-row::after{
+  display:none!important;content:none!important;background:none!important;
+}

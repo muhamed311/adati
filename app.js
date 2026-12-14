@@ -437,7 +437,7 @@
     html += '<div class="hero-stack">';
     html += '<div class="eyebrow">النهاردة</div>';
     html += '<h1 class="hero-date">' + AR_DAYS[now.getDay()] + ' ' + A(now.getDate()) + ' ' + AR_MONTHS[now.getMonth()] + '</h1>';
-    html += '<div class="hero-stat"><b id="heroDone">' + A(doneCount) + '</b><span class="hero-of">من ' + A(total) + ' عادات</span></div>';
+    html += '<div class="hero-stat"><b id="heroDone">' + A(doneCount) + '</b><span class="hero-of">/ ' + A(total) + ' عادات</span></div>';
     html += '<div class="hero-note" id="heroNote">' + heroNote(doneCount, total, pct) + '</div>';
     html += '</div>';
     html += '</section>';
