@@ -776,31 +776,118 @@
 
   /* ---------------- render all ---------------- */
 
-  function renderAll() {
-    renderToday();
-    renderMonth();
-    renderSummary();
+  /* Only the visible screen is kept up to date. The others are marked dirty and
+     rebuilt the moment they are shown, so a tap on a habit never rebuilds the
+     month grid and the summary behind it. */
+  var dirty = { today: false, month: true, summary: true };
+  var TAB_ORDER = ['today', 'month', 'summary'];
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function renderScreen(tab) {
+    if (tab === 'today') renderToday();
+    else if (tab === 'month') renderMonth();
+    else if (tab === 'summary') renderSummary();
+    dirty[tab] = false;
+  }
+
+  function markDirty(list) {
+    list.forEach(function (t) { dirty[t] = true; });
+    updateNudge();
+  }
+
+  function updateNudge() {
     var sumTab = document.querySelector('#tabbar .tab[data-tab="summary"]');
     if (sumTab) sumTab.classList.toggle('has-nudge', backupDue());
   }
 
+  function renderAll() {
+    renderToday();
+    dirty.today = false;
+    updateNudge();
+    var rest = function () {
+      if (dirty.month) renderScreen('month');
+      if (dirty.summary) renderScreen('summary');
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(rest, { timeout: 900 });
+    else setTimeout(rest, 120);
+  }
+
+  /* the active pill slides between tabs instead of jumping */
+  function positionPill(animate) {
+    var bar = document.getElementById('tabbar');
+    var pill = bar && bar.querySelector('.tab-pill');
+    var active = bar && bar.querySelector('.tab.is-active');
+    if (!pill || !active) return;
+    var b = bar.getBoundingClientRect();
+    var r = active.getBoundingClientRect();
+    if (!r.width) return;
+    if (!animate) pill.style.transition = 'none';
+    pill.style.transform = 'translate3d(' + Math.round(r.left - b.left) + 'px,0,0)';
+    pill.style.width = Math.round(r.width) + 'px';
+    if (!animate) { void pill.offsetWidth; pill.style.transition = ''; }
+  }
+
   function setTab(tab, animate) {
+    var prev = view.tab;
+    var forward = TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(prev);
+    if (dirty[tab]) renderScreen(tab);
     view.tab = tab;
-    $$('.screen').forEach(function (s) {
-      var on = s.dataset.screen === tab;
-      s.hidden = !on;
-      if (on && animate) {
-        s.style.animation = 'none';
-        void s.offsetWidth;
-        s.style.animation = '';
-      }
-    });
+
+    var prevEl = (prev && prev !== tab) ? document.querySelector('.screen[data-screen="' + prev + '"]') : null;
+    var nextEl = document.querySelector('.screen[data-screen="' + tab + '"]');
+
     $$('#tabbar .tab').forEach(function (b) {
       var on = b.dataset.tab === tab;
       b.classList.toggle('is-active', on);
       if (on) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
+    /* the pill is measured before the incoming screen is laid out, so the tap
+       handler never pays for that layout */
+    positionPill(animate);
+
+    var canAnimate = animate && !reduceMotion && !!(nextEl && nextEl.animate);
+    var dx = forward ? 18 : -18;
+
+    if (prevEl) {
+      if (canAnimate) {
+        /* take the outgoing screen out of flow so the incoming one never pushes
+           it down: the two overlap and only opacity/transform change */
+        prevEl.style.position = 'absolute';
+        prevEl.style.top = '0';
+        prevEl.style.left = '0';
+        prevEl.style.right = '0';
+        var out = prevEl.animate(
+          [{ opacity: 1, transform: 'translate3d(0,0,0)' }, { opacity: 0, transform: 'translate3d(' + (-dx) + 'px,0,0)' }],
+          { duration: 200, easing: 'cubic-bezier(.22,.7,.3,1)', fill: 'both' }
+        );
+        out.onfinish = function () {
+          if (view.tab !== prev) prevEl.hidden = true;
+          prevEl.style.position = '';
+          prevEl.style.top = '';
+          prevEl.style.left = '';
+          prevEl.style.right = '';
+          try { out.cancel(); } catch (e) {}
+        };
+      } else {
+        prevEl.hidden = true;
+      }
+    }
+
+    if (nextEl) {
+      nextEl.hidden = false;
+      nextEl.style.position = '';
+      nextEl.style.top = '';
+      nextEl.style.left = '';
+      nextEl.style.right = '';
+      if (canAnimate) {
+        var anim = nextEl.animate(
+          [{ opacity: 0, transform: 'translate3d(' + dx + 'px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: 240, easing: 'cubic-bezier(.22,.7,.3,1)', fill: 'both' }
+        );
+        anim.onfinish = function () { try { anim.cancel(); } catch (e) {} };
+      }
+    }
     window.scrollTo(0, 0);
   }
 
@@ -811,7 +898,7 @@
     if (next > 0 || next < -36) return;
     view.offset = next;
     renderMonth();
-    renderSummary();
+    markDirty(['summary']);
     var body = document.getElementById('monthBody');
     if (body) {
       body.classList.add(delta > 0 ? 'slide-next' : 'slide-prev');
@@ -824,9 +911,8 @@
     var row = el && el.closest ? el.closest('.habit') : null;
     if (!row) return;
     row.classList.remove('is-swept');
-    void row.offsetWidth;
-    row.classList.add('is-swept');
-    setTimeout(function () { row.classList.remove('is-swept'); }, 950);
+    requestAnimationFrame(function () { row.classList.add('is-swept'); });
+    setTimeout(function () { row.classList.remove('is-swept'); }, 980);
   }
 
   document.addEventListener('click', function (e) {
@@ -850,8 +936,7 @@
       var next = !isDone(id, k);
       setDone(id, k, next);
       refreshToday();
-      renderMonth();
-      renderSummary();
+      markDirty(['month', 'summary']);
       if (next) sweep(btn);
       if (navigator.vibrate) navigator.vibrate(next ? 12 : 8);
       return;
@@ -865,14 +950,14 @@
       var was = isDone(hid, dk);
       setDone(hid, dk, !was);
       renderMonth();
-      renderSummary();
-      renderToday();
+      markDirty(['summary']);
+      if (dk === todayKey()) refreshToday();
       var day = +dk.split('-')[2];
       toast((was ? 'شيلنا ' : 'علّمنا ') + h.name + ' · ' + A(day) + ' ' + AR_MONTHS[+dk.split('-')[1] - 1], function () {
         setDone(hid, dk, was);
         renderMonth();
-        renderSummary();
-        renderToday();
+        markDirty(['summary']);
+        if (dk === todayKey()) refreshToday();
       });
       return;
     }
@@ -1190,6 +1275,21 @@
   renderAll();
   renderSetup();
   setTab('today', false);
+  positionPill(false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { positionPill(false); });
+  window.addEventListener('resize', function () { positionPill(false); }, { passive: true });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { positionPill(false); }, 120); }, { passive: true });
+
+  /* the tab you touch reacts on the same frame, before any rendering happens */
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest && e.target.closest('#tabbar .tab');
+    if (!t) return;
+    t.classList.add('is-pressed');
+    var clear = function () { t.classList.remove('is-pressed'); };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      t.addEventListener(ev, clear, { once: true, passive: true });
+    });
+  }, { passive: true });
 
   /* swipe left / right on the month screen */
   (function () {
