@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عاداتي</title>
+<meta name="description" content="متتبع عادات يومي بالعربي، شغال على الموبايل ومن غير إنترنت.">
+<meta name="theme-color" content="#0A1B2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عاداتي">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<script>
+  /* apply a saved dark theme before first paint so there is no flash */
+  try {
+    var s0 = JSON.parse(localStorage.getItem('adati.v1') || 'null');
+    if (s0 && s0.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app">
+
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">عاداتي</span>
+    </div>
+    <div class="appbar-end">
+      <div class="brand-date" id="appbarDate"></div>
+      <button class="theme-btn" type="button" id="themeBtn" data-action="theme" aria-label="الوضع الليلي">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 14.9A7.4 7.4 0 1 1 9.2 4.7a6 6 0 0 0 10.1 10.2z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1M6.1 6.1l1.5 1.5M16.4 16.4l1.5 1.5M17.9 6.1l-1.5 1.5M7.6 16.4l-1.5 1.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="screen" id="screen-today" data-screen="today" aria-label="اليوم"></section>
+    <section class="screen" id="screen-month" data-screen="month" aria-label="الشهر" hidden></section>
+    <section class="screen" id="screen-summary" data-screen="summary" aria-label="الملخص" hidden></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="أقسام التطبيق">
+    <button class="tab is-active" data-tab="today" type="button" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.6l5.2 5.2L20 6.6"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button class="tab" data-tab="month" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.6h17M8.5 3.2v3.4M15.5 3.2v3.4"/></svg>
+      <span>الشهر</span>
+    </button>
+    <button class="tab" data-tab="summary" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9.5M12 19V5M19 19v-6"/></svg>
+      <span>الملخص</span>
+    </button>
+  </nav>
+
+</div>
+
+<div class="setup" id="setup" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastText"></span>
+  <button type="button" id="toastAction" class="toast-action" hidden>تراجع</button>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
