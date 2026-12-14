@@ -7,7 +7,7 @@
   var KEY = 'adati.v1';
   var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var AR_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-  var CAL_DOW = ['سبت', 'أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع'];
+  var CAL_DOW = ['سبت', 'أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة'];
   var CAL_DOW_FULL = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
   var RING_R = 64;
   var RING_C = 2 * Math.PI * RING_R;
@@ -761,9 +761,9 @@
     DEFAULT_HABITS.forEach(function (h) {
       var on = !!sel[h.id];
       html += '<button class="sug-row' + (on ? ' is-on' : '') + '" type="button" data-action="setup-pick" data-id="' + esc(h.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<span class="sug-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 6.8"/></svg></span>' +
-        '<span class="sug-name">' + esc(h.name) + '</span>' +
         (h.icon ? '<span class="sug-ico">' + habitIcon(h) + '</span>' : '') +
+        '<span class="sug-name">' + esc(h.name) + '</span>' +
+        '<span class="sug-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 6.8"/></svg></span>' +
         '</button>';
     });
     html += '</section>';

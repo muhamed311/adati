@@ -187,7 +187,7 @@ svg{display:block}
   gap:15px;
   overflow:hidden;
 }
-.hero.is-complete .ring .bar{stroke:#5FC08C;filter:drop-shadow(0 0 9px rgba(95,192,140,.6))}
+.hero.is-complete .ring .bar{stroke:#5FC08C}
 .hero.is-complete .ring .track{stroke:rgba(95,192,140,.18)}
 .hero.is-complete .hero-note{color:#9FE3BC}
 .hero.is-complete .ring-wrap::before{
@@ -635,7 +635,7 @@ svg{display:block}
   display:flex;
   gap:4px;
   border-radius:var(--r-xl);
-  background:linear-gradient(180deg,rgba(255,253,248,.97),rgba(248,243,233,.94));
+  background:linear-gradient(180deg,#FFFDF9,#F9F5EC);
   border:1px solid rgba(255,255,255,.92);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.3), 0 20px 44px -22px rgba(10,27,46,.55);
 }
@@ -754,7 +754,7 @@ html[data-theme="dark"] .bg i:nth-child(2){background:radial-gradient(circle at 
 html[data-theme="dark"] .bg i:nth-child(3){background:radial-gradient(circle at 50% 50%,rgba(217,184,113,.10),rgba(217,184,113,0) 62%)}
 
 html[data-theme="dark"] .appbar{
-  background:linear-gradient(180deg,rgba(0,0,0,.94),rgba(0,0,0,.66));
+  background:linear-gradient(180deg,#000,#05070A);
   border-bottom-color:rgba(255,255,255,.08);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 12px 30px -24px #000;
 }
@@ -937,7 +937,7 @@ html[data-theme="dark"] .foot{color:#7C8798}
 
 /* floating tab bar */
 html[data-theme="dark"] .tabbar{
-  background:linear-gradient(180deg,rgba(26,30,38,.97),rgba(10,12,16,.96));
+  background:linear-gradient(180deg,#171B22,#0A0D12);
   border-color:rgba(255,255,255,.12);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.04), 0 20px 44px -22px #000;
 }
@@ -1099,3 +1099,431 @@ html[data-theme="dark"] .last-export{color:#B39A6A}
 .setup-topbar{display:flex;justify-content:flex-end;margin-bottom:2px}
 .setup-topbar .theme-btn{margin:0;background:rgba(10,27,46,.06);border-color:rgba(10,27,46,.10);color:#8A763F;box-shadow:none}
 html[data-theme="dark"] .setup-topbar .theme-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#EBD9A8}
+
+/* ============================================================
+   Premium pass — depth, type scale, refined edges.
+   Everything here is static: gradients, layered shadows and
+   hairlines. No blur and nothing that animates continuously,
+   so the 60fps scroll from the performance pass still holds.
+   ============================================================ */
+
+:root{
+  --navy-900:#08172A;
+  --navy-800:#0D2540;
+  --navy-700:#16344F;
+  --gold:#B8934E;
+  --gold-2:#E0C998;
+  --gold-3:#F8EFDA;
+  --ink:#0C1A2A;
+  --muted:#606C7A;
+  --muted-2:#8C97A4;
+
+  --r-xl:32px;
+  --r-lg:28px;
+  --r-md:22px;
+  --r-sm:16px;
+
+  /* contact + ambient + far: three layers is what reads as real depth */
+  --shadow-1:0 1px 1px rgba(8,23,42,.05), 0 3px 6px -4px rgba(8,23,42,.10), 0 16px 30px -18px rgba(8,23,42,.20), 0 34px 60px -46px rgba(8,23,42,.40);
+  --shadow-2:0 1px 1px rgba(8,23,42,.07), 0 6px 14px -8px rgba(8,23,42,.16), 0 26px 46px -22px rgba(8,23,42,.30), 0 54px 96px -60px rgba(8,23,42,.48);
+}
+
+/* ---------- paper grain + warm vignette on the static backdrop ---------- */
+.bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+.bg::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),
+    radial-gradient(90% 50% at 50% 108%,rgba(184,147,78,.16),rgba(184,147,78,0) 62%);
+}
+html[data-theme="dark"] .bg::after{opacity:.09;mix-blend-mode:screen}
+html[data-theme="dark"] .bg::before{
+  background:
+    radial-gradient(120% 60% at 50% 0%,rgba(58,110,180,.14),rgba(58,110,180,0) 62%),
+    radial-gradient(90% 50% at 50% 106%,rgba(224,201,152,.10),rgba(224,201,152,0) 64%);
+}
+
+/* ---------- app bar: sits above the page with a real edge ---------- */
+.appbar{
+  background:linear-gradient(180deg,#0A1B2E,#0C2034);
+  border-bottom:1px solid rgba(224,201,152,.14);
+  box-shadow:0 10px 30px -18px rgba(6,20,36,.65);
+}
+.brand-name{font-size:19px;font-weight:600;letter-spacing:.2px}
+.brand-dot{box-shadow:0 0 0 3px rgba(224,201,152,.12), 0 0 10px rgba(224,201,152,.45)}
+.brand-date{font-size:12px;letter-spacing:.3px;color:rgba(255,255,255,.62)}
+
+/* ---------- hero: the piece that should feel expensive ---------- */
+.hero{
+  background:
+    radial-gradient(130% 104% at 16% -16%,rgba(224,201,152,.22),rgba(224,201,152,0) 58%),
+    linear-gradient(158deg,#1C4568 0%,#0F2B47 48%,#071625 100%);
+  border:1px solid rgba(255,255,255,.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -1px 0 rgba(224,201,152,.16),
+    0 2px 2px rgba(6,20,36,.10),
+    0 22px 42px -22px rgba(6,20,36,.55),
+    0 48px 92px -62px rgba(6,20,36,.70);
+  padding:30px 22px 27px;
+  gap:16px;
+}
+.hero::after{
+  width:280px;height:280px;left:-78px;top:-124px;
+  background:radial-gradient(circle,rgba(224,201,152,.24),rgba(224,201,152,0) 68%);
+}
+.hero-stack::before{
+  content:"";display:block;width:34px;height:1px;margin:0 auto 11px;
+  background:linear-gradient(90deg,rgba(224,201,152,0),rgba(224,201,152,.85),rgba(224,201,152,0));
+}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:2.6px;color:var(--gold-2);opacity:.92}
+.hero-date{font-size:25px;font-weight:600;letter-spacing:.2px;margin-top:6px}
+.hero-stat{margin-top:14px;gap:7px}
+.hero-stat b{font-size:35px;letter-spacing:-.4px}
+.hero-of{font-size:13.5px}
+.hero-note{margin-top:10px;font-size:13.5px;letter-spacing:.2px}
+
+.ring-wrap{width:158px;height:158px;flex:0 0 158px}
+.ring{width:158px;height:158px}
+.ring circle{stroke-width:9.5}
+.ring .track{stroke:rgba(255,255,255,.10)}
+.ring .bar{filter:none}
+/* the halo is a painted radial gradient, not a filter: a filter layer over a
+   gradient leaves a faint rectangle edge behind the ring */
+.ring-wrap::before{
+  content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(224,201,152,.20),rgba(224,201,152,.06) 52%,rgba(224,201,152,0) 72%);
+}
+.ring-num{font-size:39px;letter-spacing:-1px}
+.ring-num small{font-size:19px}
+
+/* ---------- install hint ---------- */
+.hint{
+  border-radius:var(--r-md);
+  padding:14px 15px;
+  background:linear-gradient(180deg,rgba(255,253,247,.92),rgba(253,248,238,.78));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff, 0 1px 1px rgba(184,147,78,.10), 0 16px 30px -24px rgba(8,23,42,.45);
+  font-size:13.5px;
+}
+
+/* ---------- section labels ---------- */
+.group{margin-top:26px}
+.group-head{margin:0 6px 12px;gap:12px}
+.group-head span{font-size:11.5px;font-weight:700;letter-spacing:1.9px;color:#8F7F55}
+.group-head i{height:1px;background:linear-gradient(90deg,rgba(184,147,78,.5),rgba(184,147,78,.06))}
+.card-title{
+  font-size:11.5px;font-weight:700;letter-spacing:1.7px;color:#8F7F55;
+  padding-bottom:11px;margin-bottom:14px;
+  border-bottom:1px solid rgba(184,147,78,.18);
+}
+
+/* ---------- habit rows: taller, clearer, with real depth ---------- */
+.habit{
+  border-radius:var(--r-md);
+  min-height:76px;
+  padding:15px 16px;
+  margin-bottom:11px;
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(252,249,242,.86));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 1px rgba(8,23,42,.04),
+    0 4px 8px -6px rgba(8,23,42,.10),
+    0 18px 30px -22px rgba(8,23,42,.30);
+}
+.habit::before{background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0) 40%)}
+.habit-name{font-size:17.5px;font-weight:600;letter-spacing:.1px;line-height:1.3}
+.habit-meta{font-size:12.5px;margin-top:4px;letter-spacing:.1px}
+.h-ico{width:21px;height:21px}
+.h-ico svg{width:21px;height:21px;stroke-width:1.5}
+.habit-body.has-ico{grid-template-columns:21px 1fr;column-gap:10px}
+
+.tick{
+  width:54px;height:54px;flex:0 0 54px;
+  border:1px solid rgba(184,147,78,.28);
+  background:linear-gradient(180deg,#FFFFFF,#FBF6EA);
+  box-shadow:inset 0 1px 0 #fff, 0 1px 1px rgba(8,23,42,.05), 0 8px 16px -12px rgba(8,23,42,.45);
+}
+.tick svg{width:25px;height:25px;stroke-width:2.3}
+
+.habit[data-done="1"]{
+  background:linear-gradient(142deg,#FCF5E0 0%,#F2E3BB 44%,#E5CE9B 100%);
+  border:1px solid rgba(184,147,78,.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(150,116,52,.16),
+    0 1px 1px rgba(150,116,52,.10),
+    0 16px 30px -18px rgba(150,116,52,.45);
+}
+.habit[data-done="1"] .tick{
+  background:linear-gradient(180deg,#12283F,#0A1B2E);
+  border-color:rgba(224,201,152,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 18px -10px rgba(8,23,42,.6);
+}
+.habit[data-done="1"] .tick svg{stroke:var(--gold-2)}
+
+/* ---------- cards ---------- */
+.card,.prayer-card{
+  border-radius:var(--r-lg);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 1px rgba(8,23,42,.04),
+    0 6px 12px -8px rgba(8,23,42,.10),
+    0 22px 38px -26px rgba(8,23,42,.30);
+}
+.prayer-card{padding:14px 14px 12px}
+.prayer-head{font-size:11.5px;letter-spacing:1.6px;font-weight:700;color:#8F7F55;margin-bottom:9px}
+.prayer-item{padding:10px 4px;border-radius:14px}
+.prayer-item .p-name{font-size:11.5px;letter-spacing:.3px}
+.prayer-item .p-time{font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- month ---------- */
+.cal{gap:6px}
+.cal-cell{
+  border-radius:14px;
+  font-size:13.5px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 1px rgba(8,23,42,.04);
+}
+.cal-cell.is-today{
+  border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(184,147,78,.35), 0 6px 14px -8px rgba(184,147,78,.65);
+}
+.cal-cell.is-full{
+  background:linear-gradient(180deg,#EDF5EC,#DFEDDF);
+  border-color:rgba(140,182,148,.55);
+}
+.mrow{padding:11px 0}
+.mname{font-size:13px;font-weight:600;color:var(--navy-800)}
+.mcell{border-radius:3.5px}
+.mcells{gap:3px}
+
+/* ---------- summary ---------- */
+.stat-big{letter-spacing:-1px}
+.mini{padding:16px}
+
+/* ---------- tab bar ---------- */
+.tabbar{
+  border-radius:var(--r-xl);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(255,255,255,.35),
+    0 1px 1px rgba(8,23,42,.06),
+    0 12px 24px -14px rgba(8,23,42,.30),
+    0 30px 60px -30px rgba(8,23,42,.45);
+}
+.tab{font-size:11px;letter-spacing:.2px}
+
+/* ---------- setup ---------- */
+.setup-h{font-size:31px;font-weight:600;letter-spacing:.1px}
+.setup-sub{font-size:13.5px;line-height:1.7}
+.setup-card{border-radius:var(--r-lg)}
+.sug-row{padding:13px 4px}
+.sug-name{font-size:16.5px;font-weight:500}
+.sug-tick{width:30px;height:30px}
+.setup-foot{font-size:11.5px;line-height:1.75;color:#8C97A4}
+
+/* ---------- dark theme: same depth, cooler light ---------- */
+html[data-theme="dark"] .habit{
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+  border-color:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 1px 1px rgba(0,0,0,.5), 0 18px 30px -22px #000;
+}
+html[data-theme="dark"] .tick{
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 16px -12px #000;
+}
+html[data-theme="dark"] .habit[data-done="1"]{
+  background:linear-gradient(142deg,rgba(224,201,152,.22),rgba(184,147,78,.10));
+  border-color:rgba(224,201,152,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 18px 30px -20px #000;
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .prayer-card{
+  border-color:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 1px 1px rgba(0,0,0,.6), 0 22px 38px -26px #000;
+}
+html[data-theme="dark"] .appbar{border-bottom-color:rgba(255,255,255,.08);box-shadow:0 10px 30px -18px #000}
+html[data-theme="dark"] .cal-cell.is-full{background:linear-gradient(180deg,rgba(95,192,140,.22),rgba(95,192,140,.10));border-color:rgba(95,192,140,.35)}
+
+/* ---------- premium pass, round two: setup, month head, dark hero ---------- */
+
+/* setup: suggestion ticks become real toggles, the card gets an edge */
+.sug-tick{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(180deg,#FFFFFF,#F7F1E2);
+  border:1px solid rgba(184,147,78,.30);
+  box-shadow:inset 0 1px 0 #fff, 0 2px 4px -3px rgba(8,23,42,.35);
+}
+.sug-row.is-on .sug-tick{
+  background:linear-gradient(160deg,#E8D6A8 0%,#C9A863 55%,#B8934E 100%);
+  border-color:rgba(150,116,52,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 4px 10px -6px rgba(150,116,52,.7);
+}
+.sug-row.is-on .sug-tick svg{stroke:#241E0F}
+.setup-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(253,249,241,.9));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff, 0 1px 1px rgba(8,23,42,.04), 0 8px 16px -10px rgba(8,23,42,.10), 0 26px 44px -30px rgba(8,23,42,.30);
+  padding:10px 16px;
+}
+.sug-row{padding:14px 2px;border-bottom:1px solid rgba(184,147,78,.12)}
+.sug-row:last-child{border-bottom:0}
+.setup-top::before{
+  content:"";display:block;width:34px;height:1px;margin:2px auto 12px;
+  background:linear-gradient(90deg,rgba(184,147,78,0),rgba(184,147,78,.85),rgba(184,147,78,0));
+}
+.btn-gold{
+  background:linear-gradient(180deg,#D9BE84 0%,#C2A05F 46%,#AD8A46 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(120,90,35,.35), 0 6px 14px -8px rgba(150,116,52,.7), 0 18px 30px -22px rgba(8,23,42,.5);
+  color:#221B0A;
+}
+html[data-theme="dark"] .setup-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+  border-color:rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 26px 44px -30px #000;
+}
+html[data-theme="dark"] .sug-tick{
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+html[data-theme="dark"] .sug-row.is-on .sug-tick{
+  background:linear-gradient(160deg,#E8D6A8 0%,#C9A863 55%,#B8934E 100%);
+  border-color:rgba(224,201,152,.5);
+}
+
+/* month header: a quieter label, a clearer title, a hairline under it */
+.month-title h2{font-size:22px;font-weight:600;letter-spacing:.2px}
+.month-title p{font-size:12.5px;color:#7C8794;margin-top:3px;letter-spacing:.2px}
+.month-head{position:relative;padding-bottom:14px}
+.month-head::after{
+  content:"";position:absolute;left:8%;right:8%;bottom:0;height:1px;
+  background:linear-gradient(90deg,rgba(184,147,78,0),rgba(184,147,78,.45),rgba(184,147,78,0));
+}
+.swipe-hint{font-size:11px;letter-spacing:.3px;margin:-4px 0 14px;color:#A29C8C}
+.nav-btn{
+  border:1px solid rgba(184,147,78,.22);
+  background:linear-gradient(180deg,#FFFFFF,#F9F4E9);
+  box-shadow:inset 0 1px 0 #fff, 0 2px 4px -3px rgba(8,23,42,.25), 0 10px 20px -16px rgba(8,23,42,.5);
+}
+html[data-theme="dark"] .nav-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 10px 20px -16px #000;
+}
+html[data-theme="dark"] .month-title p{color:#98A2AE}
+
+/* dark hero: cooler and deeper, the gold stays a rim light */
+html[data-theme="dark"] .hero{
+  background:
+    radial-gradient(120% 96% at 14% -18%,rgba(224,201,152,.13),rgba(224,201,152,0) 56%),
+    linear-gradient(158deg,#122A41 0%,#08182A 52%,#03080F 100%);
+  border-color:rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(224,201,152,.10), 0 26px 50px -26px #000, 0 54px 90px -60px #000;
+}
+html[data-theme="dark"] .hero::after{
+  background:radial-gradient(circle,rgba(224,201,152,.14),rgba(224,201,152,0) 70%);
+}
+html[data-theme="dark"] .ring .track{stroke:rgba(255,255,255,.09)}
+
+/* ---------- premium pass, round three: card brightness + summary polish ---------- */
+
+/* cards were still the washed-out .70 alpha from the performance pass; lift them
+   to the same weight as the habit rows so the whole app reads as one material */
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(253,250,244,.90));
+}
+html[data-theme="dark"] .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.03));
+}
+
+.stat-big{
+  display:block;font-size:48px;font-weight:300;letter-spacing:-1.5px;color:var(--navy-800);
+  line-height:1.15;
+}
+.stat-big small{font-size:26px;font-weight:400;color:var(--gold);letter-spacing:0;margin-inline-start:1px;vertical-align:top;line-height:1.6}
+.stat-sub{font-size:13px;color:var(--muted);margin-top:12px;letter-spacing:.2px}
+.bar{height:7px;margin-top:16px}
+.bar i{background:linear-gradient(90deg,#D9BE84,#B8934E);box-shadow:0 0 10px rgba(184,147,78,.35)}
+
+.card.mini{
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(252,248,240,.92));
+  padding:17px 16px;
+}
+.mini-label{font-size:10.5px;font-weight:700;letter-spacing:1.5px;color:#8F7F55}
+.mini-name{font-size:18px;margin-top:6px;letter-spacing:.1px}
+.mini-sub{font-size:12.5px;margin-top:4px}
+
+.streaks li{padding:12px 0;border-bottom:1px solid rgba(184,147,78,.13)}
+.streaks .s-name{font-size:15.5px;font-weight:500}
+.streaks .s-pct{font-size:12.5px;color:#77828F;min-width:44px;text-align:left;font-variant-numeric:tabular-nums}
+.streaks .s-streak{
+  font-size:12.5px;font-weight:600;color:#8A763F;
+  background:linear-gradient(180deg,#FFFDF8,#F7EFDC);
+  border:1px solid rgba(184,147,78,.34);
+  box-shadow:inset 0 1px 0 #fff, 0 2px 5px -4px rgba(150,116,52,.5);
+  border-radius:10px;padding:4px 10px;
+}
+html[data-theme="dark"] .streaks .s-streak{
+  background:linear-gradient(180deg,rgba(224,201,152,.16),rgba(224,201,152,.07));
+  border-color:rgba(224,201,152,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+  color:#E0C998;
+}
+html[data-theme="dark"] .streaks .s-streak.is-zero{
+  background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);color:#7E8895;
+}
+
+/* the two "best / weakest" cards sit side by side and share one rhythm */
+.pair{gap:11px}
+
+/* ============================================================
+   Final polish round: month cells in the dark theme, weekday
+   labels, setup rows (anatomy matches the today rows) and a
+   stronger checked state on the setup toggles.
+   ============================================================ */
+
+/* the bright inset hairline that gives cards their top edge is
+   far too loud on near-black cells; scale it to the surface */
+html[data-theme="dark"] .cal-cell{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+html[data-theme="dark"] .cal-cell.is-past{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .cal-cell.is-full{box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+html[data-theme="dark"] .cal-cell.is-future{
+  box-shadow:none;
+  background:rgba(255,255,255,.028);
+  color:#6E7A8A;
+}
+html[data-theme="dark"] .cal-cell.is-today{
+  box-shadow:inset 0 0 0 1px rgba(217,184,113,.45), 0 6px 14px -10px rgba(217,184,113,.7);
+}
+
+/* weekday row: complete short words read better than cut ones */
+.cal-dow{font-size:10.5px;letter-spacing:0;color:#8B9199}
+html[data-theme="dark"] .cal-dow{color:#8B96A6}
+
+/* setup rows: icon on the right, toggle on the left, exactly like
+   the habit rows on the today screen */
+.sug-ico{margin-inline-start:2px}
+.sug-name{text-align:right}
+.sug-row.is-on .sug-tick{
+  background:linear-gradient(180deg,#E3C88E 0%,#C9A863 48%,#B08E4A 100%);
+  border-color:rgba(140,108,48,.50);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.60), 0 4px 10px -6px rgba(150,116,52,.75);
+}
+.sug-row.is-on .sug-tick svg{stroke:#20190A;stroke-width:3}
+html[data-theme="dark"] .sug-row.is-on .sug-tick svg{stroke:#1B1508}
+
+/* narrow phones (SE / 320pt): a 14px radius on a 32px cell reads as a
+   circle, so scale the corners with the cell instead */
+@media (max-width:360px){
+  .cal{gap:4px}
+  .cal-cell{border-radius:10px;font-size:12.5px}
+  .cal-dow{font-size:9.5px}
+}
