@@ -457,16 +457,8 @@
       html += '</div></section>';
     }
 
-    if (!isStandalone() && !state.hintDismissed) {
-      html += '<div class="hint" id="installHint">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8.2 6.8L12 3l3.8 3.8M5 13v5.4A1.6 1.6 0 0 0 6.6 20h10.8a1.6 1.6 0 0 0 1.6-1.6V13"/></svg>' +
-        '<div>عشان يبقى زي التطبيق على الموبايل: افتحه من <b>Safari</b>، دوس <b>مشاركة</b>، وبعدين <b>إضافة إلى الشاشة الرئيسية</b>.</div>' +
-        '<button class="hint-x" type="button" data-action="dismiss-hint" aria-label="إخفاء">✕</button>' +
-        '</div>';
-    }
-
     if (!total) {
-      html += '<div class="group"><div class="card"><p class="card-note">مفيش عادات لسه. ضيف عادة من تبويب «الملخص».</p></div></div>';
+      html += '<div class="group"><div class="card"><p class="card-note">مفيش عادات لسه.</p></div></div>';
     } else {
       groups().forEach(function (g) {
         html += '<div class="group"><div class="group-head"><span>' + esc(g.name) + '</span><i></i></div>';
@@ -540,7 +532,6 @@
     html += '<button class="nav-btn" type="button" data-action="next-month" aria-label="الشهر التالي"' + (view.offset >= 0 ? ' disabled' : '') + '>' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
     html += '</div>';
-    html += '<p class="swipe-hint">اسحب يمين أو شمال لتغيير الشهر</p>';
 
     /* calendar heatmap */
     html += '<section class="card"><div class="card-title">نظرة على الشهر</div><div class="cal">';
@@ -588,7 +579,6 @@
       html += '</div></div>';
     });
     html += '</div>';
-    html += '<div class="mlegend"><span>اضغط أي يوم فات تعلّمه · الشريط التاني من ١٧ لـ ' + A(stats.days) + '</span></div>';
     html += '</section>';
     html += '</div>';
 
@@ -619,7 +609,6 @@
     var el = $('#screen-summary');
     var ref = monthRef();
     var stats = monthStats(ref.y, ref.m);
-    var named = state.habits.length;
 
     var ranked = stats.rows.slice().filter(function (r) { return stats.elapsed > 0; });
     ranked.sort(function (a, b) { return b.pct - a.pct; });
@@ -632,7 +621,7 @@
       html += '<section class="nudge">' +
         '<div class="nudge-txt"><b>خد نسخة احتياطية</b>' +
         '<span>' + (state.lastExport ? 'آخر تصدير كان من ' + A(nudgeDays()) + ' يوم' : 'لسه ما صدّرتش نسخة') +
-        '. البيانات على المتصفح بس — لو اتمسحت هتضيع.</span></div>' +
+        '</span></div>' +
         '<button class="btn btn-gold nudge-btn" type="button" data-action="export">صدّر</button>' +
         '</section>';
     }
@@ -684,19 +673,16 @@
     /* calendar reminders */
     var wird = (state.settings && state.settings.wird) || '20:30';
     html += '<section class="card"><div class="card-title">تنبيهات على التقويم</div>' +
-      '<p class="card-note">آيفون مش بيسمح لتطبيق ويب يبعت إشعارات لوحده. الحل العملي: نزّل ملف تنبيهات مرة واحدة، تضيفه في تقويم iOS، وتبقى تنبيهات يومية للصلوات الخمس والورد.</p>' +
       '<div class="set-row"><label for="wird">وقت الورد</label>' +
       '<span class="field field--wird"><b class="tval">' + tLabel(wird) + '</b>' +
       '<input id="wird" type="time" lang="ar-EG" data-action="set-wird" value="' + esc(wird) + '"></span></div>' +
       '<button class="btn btn-gold btn-wide" type="button" data-action="ics">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8.2 10.2L12 14l3.8-3.8M5 19.5h14"/></svg>نزّل ملف التنبيهات (.ics)</button>' +
-      '<p class="card-note tiny">بيفتح بـ «إضافة إلى التقويم». التنبيهات بتتكرر كل يوم على نفس المواقيت.</p>' +
       '</section>';
 
     /* location */
     var loc = state.settings || {};
     html += '<section class="card"><div class="card-title">الموقع ومواقيت الصلاة</div>' +
-      '<p class="card-note">المواقيت بتتحسب جوه التطبيق من غير نت، بطريقة الهيئة المصرية العامة للمساحة (الفجر ١٩٫٥° والعشاء ١٧٫٥°).</p>' +
       '<div class="set-row"><label for="city">المدينة</label>' +
       '<input id="city" class="edit-input" type="text" value="' + esc(loc.city || '') + '" data-action="set-city" aria-label="المدينة"></div>' +
       '<div class="set-2">' +
@@ -708,8 +694,7 @@
 
     /* backup */
     html += '<section class="card"><div class="card-title">نسخة احتياطية</div>' +
-      '<p class="card-note">بياناتك متخزنة على المتصفح بس، من غير حساب ولا سيرفر. صدّر نسخة كل فترة، ولو غيّرت الموبايل استوردها هنا.' +
-      (state.lastExport ? '<br><span class="last-export">آخر نسخة: ' + A(daysSinceDay(state.lastExport)) + ' يوم</span>' : '') + '</p>' +
+      (state.lastExport ? '<p class="card-note"><span class="last-export">آخر نسخة: ' + A(daysSinceDay(state.lastExport)) + ' يوم</span></p>' : '') +
       '<div class="btn-row">' +
       '<button class="btn btn-primary" type="button" data-action="export">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8.2 11.2L12 15l3.8-3.8M5 19h14"/></svg>تصدير</button>' +
@@ -717,7 +702,7 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M8.2 12.8L12 9l3.8 3.8M5 5h14"/></svg>استيراد</button>' +
       '</div></section>';
 
-    html += '<p class="foot">' + A(named) + ' عادات · البيانات محفوظة على جهازك<br>عاداتي · نسخة ' + A(1) + '</p>';
+    html += '<p class="foot">عاداتي · نسخة ' + A(1) + '</p>';
 
     el.innerHTML = html;
   }
@@ -755,7 +740,6 @@
     html += '<div class="setup-top">';
     html += '<div class="eyebrow">عاداتي</div>';
     html += '<h1 class="setup-h">أهلاً بك</h1>';
-    html += '<p class="setup-sub">دي عادات جاهزة. شيل اللي مش عايزه ودوس ابدأ، وتقدر تعدّل أو تضيف أي حاجة بعدين من تبويب «الملخص».</p>';
     html += '</div>';
     html += '<section class="card setup-card">';
     DEFAULT_HABITS.forEach(function (h) {
@@ -768,8 +752,6 @@
     });
     html += '</section>';
     html += '<button class="btn btn-gold btn-wide setup-go" type="button" data-action="setup-start">يلا نبدأ</button>';
-    html += '<p class="setup-foot">مواقيت الصلاة بتتحسب جوه التطبيق لسوهاج (٢٦٫٥٦ شمال، ٣١٫٦٩ شرق) من غير نت — تغيّرها من «الملخص».</p>';
-    html += '<p class="setup-foot">بصراحة: تطبيق ويب على الآيفون مش بيعمل ودجت ولا إشعارات. المتاح هو الأيقونة على الشاشة الرئيسية، وتنبيهات التقويم.</p>';
     html += '</div>';
     el.innerHTML = html;
   }

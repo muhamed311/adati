@@ -1,7 +1,7 @@
 /* عاداتي — service worker: caches the shell so the app opens offline */
 'use strict';
 
-var CACHE = 'adati-v5';
+var CACHE = 'adati-v6';
 
 var ASSETS = [
   './',
